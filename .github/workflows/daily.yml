@@ -1,0 +1,53 @@
+name: daily screen
+
+on:
+  schedule:
+    # 21:30 UTC on weekdays = 16:30 New York (after the US close)
+    - cron: "30 21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-screen
+  cancel-in-progress: false
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Run the screen
+        run: |
+          mkdir -p site/data
+          yyexe screen us_momentum_quality --no-llm --max-output 20 \
+            --output site/data/picks.json
+
+      - name: Sanity check the output
+        run: |
+          python - <<'PY'
+          import json, sys
+          d = json.load(open("site/data/picks.json"))
+          n = len(d.get("picks") or [])
+          print(f'market={d.get("market")} snapshot={d.get("snapshot_count")} picks={n}')
+          if n == 0:
+              sys.exit("no picks — refusing to publish an empty page")
+          PY
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=yyexe --branch=main

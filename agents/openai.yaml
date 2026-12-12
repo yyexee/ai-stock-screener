@@ -1,0 +1,7 @@
+interface:
+  display_name: "yyexe"
+  short_description: "Screen and rank US stocks with factor strategies"
+  default_prompt: "Use $yyexe to list strategies or run a US equity screen."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — yyexe</title>
+<meta name="description" content="About yyexe, the AI stock screener for US equities: what it does, what it does not do, licensing and contact.">
+<style>
+:root{--bg:#080c17;--panel:#0e1526;--line:#1c2a44;--fg:#e6edf7;--muted:#7d92ad;--accent:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+h1{font-size:30px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 36px}
+h2{font-size:17px;margin:34px 0 10px}
+p{color:#c3d0e2}
+code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:12px}
+.contact{display:flex;flex-direction:column;gap:8px}
+.contact div{display:flex;gap:10px;align-items:baseline}
+.contact .k{color:var(--muted);width:96px;flex:0 0 96px;font-size:13px}
+.note{border-left:2px solid var(--line);padding-left:14px;color:var(--muted);font-size:13.5px}
+.back{display:inline-block;margin-bottom:28px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← back</a>
+  <h1>About yyexe</h1>
+  <p class="sub">AI stock screener for US equities</p>
+
+  <h2>What it does</h2>
+  <p>yyexe pulls a market-wide snapshot (about 2,500 US tickers), applies a YAML factor
+     strategy, scores and sector-diversifies the candidates, and returns structured JSON.
+     Strategies are data, not code — editing a YAML file changes what the screener looks for.</p>
+
+  <h2>What it does not do</h2>
+  <p class="note">It does not place orders and it does not produce recommendations. The output is a
+     ranked candidate list. Fields the data source did not return are <code>null</code> and are
+     not filled in.</p>
+
+  <h2>How it runs</h2>
+  <p>Three surfaces, one engine: a CLI (<code>yyexe screen …</code>), an MCP server
+     (<code>yyexe mcp</code>), and an agent skill read by Claude Code, Codex and Gemini CLI.
+     Core dependencies are four: pandas, pyyaml, requests, yfinance.</p>
+
+  <h2>Contact</h2>
+  <div class="card contact">
+    <div><span class="k">Telegram</span><span><code>@yyexe</code></span></div>
+    <div><span class="k">Discord</span><span><code>yyexee</code></span></div>
+    <div><span class="k">GitHub</span><span><a href="https://github.com/yyexe/yyexe">github.com/yyexe/yyexe</a></span></div>
+  </div>
+
+  <h2>Licence</h2>
+  <p>Apache-2.0. This project is an adaptation of AlphaSift; the changes are listed in
+     <code>NOTICE</code>. The original copyright notice is retained as required by Section 4
+     of the licence.</p>
+</div>
+</body>
+</html>
