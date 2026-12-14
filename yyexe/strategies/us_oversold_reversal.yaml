@@ -1,0 +1,63 @@
+# US oversold reversal: a market_scope=[us] strategy for the yfinance-backed snapshot.
+#
+# This is the only strategy in the US set whose hard filter allows a deeply negative
+# change_pct. That is deliberate: a reversal screen has to be able to see the names
+# that just fell. change_pct_max is capped at +1.5 so the screen cannot drift into
+# momentum after a rebound has already started.
+#
+# There is no RSI / MACD / 20-day range in the US snapshot (those columns are null
+# without a US daily-K source), so "oversold" is expressed through the reversal and
+# stability factors plus the daily move — not through an oscillator.
+name: us_oversold_reversal
+display_name: US Oversold Reversal
+description: Names that fell hard today but still have the liquidity and balance sheet to repair
+version: "1.0"
+category: reversal
+tags: [reversal, oversold, opportunistic, us]
+style:
+  risk_profile: aggressive
+  holding_period: short
+  execution_style: mean_reversion
+  market_regime: [risk_off, washout]
+  capital_profile: high_liquidity
+  ui_badge: Reversal
+
+screening:
+  enabled: true
+  market_scope: [us]
+  hard_filters:
+    exclude_st: false
+    amount_min: 15000000
+    market_cap_min: 1000000000
+    change_pct_min: -12.0
+    change_pct_max: 1.5
+    price_min: 3
+  tech_weight: 0.0
+  factor_weights:
+    reversal: 0.38
+    liquidity: 0.22
+    stability: 0.15
+    value: 0.15
+    activity: 0.10
+  scoring_profile:
+    factor_rank_blend: 1.0
+    momentum_chase_start_pct: 3.0
+    momentum_chase_penalty_slope: 20.0
+    activity_ideal_volume_ratio: 2.2
+    activity_ideal_turnover_rate: 2.0
+    stability_hot_change_pct: 6.0
+  risk_profile:
+    chase_change_pct: 5.0
+    abnormal_volume_ratio: 6.0
+    high_turnover_rate: 10.0
+    low_llm_confidence: 0.50
+  portfolio_profile:
+    mode: hard_cap
+    max_same_bucket: 2
+    concentration_penalty: 3.0
+  ranking_hints: |
+    Prefer:
+    1. A large down day on above-average but not extreme volume — capitulation, not collapse.
+    2. Names where liquidity is intact; an illiquid faller keeps falling.
+    3. Avoid names already down more than 12% — that is a hard filter, not a signal.
+  max_output: 10

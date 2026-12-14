@@ -1,0 +1,60 @@
+# US large-cap stability: a market_scope=[us] strategy for the yfinance-backed snapshot.
+#
+# The point of this one is capacity, not alpha hunting: it answers "what can I hold
+# size in without the position itself becoming the risk". Size gets the largest
+# weight, amount_min is set high enough that the universe is effectively the liquid
+# large-cap band, and change_pct is capped tight so a single-day spike cannot
+# drag a name in.
+name: us_large_cap_stability
+display_name: US Large Cap Stability
+description: Liquid US large caps with the steadiest recent behaviour — capacity over signal
+version: "1.0"
+category: quality
+tags: [quality, defensive, large_cap, us]
+style:
+  risk_profile: conservative
+  holding_period: long
+  execution_style: defensive_core
+  market_regime: [risk_off, range]
+  capital_profile: very_high_liquidity
+  ui_badge: Defensive
+
+screening:
+  enabled: true
+  market_scope: [us]
+  hard_filters:
+    exclude_st: false
+    amount_min: 50000000
+    market_cap_min: 20000000000
+    change_pct_min: -5.0
+    change_pct_max: 5.0
+    price_min: 10
+  tech_weight: 0.0
+  factor_weights:
+    size: 0.35
+    stability: 0.30
+    liquidity: 0.20
+    value: 0.10
+    activity: 0.05
+  scoring_profile:
+    factor_rank_blend: 1.0
+    momentum_chase_start_pct: 4.0
+    momentum_chase_penalty_slope: 18.0
+    activity_ideal_volume_ratio: 1.0
+    activity_ideal_turnover_rate: 0.8
+    stability_hot_change_pct: 5.0
+  risk_profile:
+    chase_change_pct: 6.0
+    abnormal_volume_ratio: 4.0
+    high_turnover_rate: 6.0
+    low_llm_confidence: 0.50
+  portfolio_profile:
+    mode: hard_cap
+    max_same_bucket: 2
+    concentration_penalty: 4.0
+  ranking_hints: |
+    Prefer:
+    1. The very largest names by market cap within the already-large universe.
+    2. Narrow daily moves — a large cap that jumped 4% today is not a stability pick.
+    3. Sector spread; without it this collapses into mega-cap tech.
+  max_output: 10

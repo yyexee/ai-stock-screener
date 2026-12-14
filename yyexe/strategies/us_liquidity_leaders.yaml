@@ -1,0 +1,59 @@
+# US liquidity leaders: a market_scope=[us] strategy for the yfinance-backed snapshot.
+#
+# The simplest one in the set, and the one that behaves most predictably: it ranks
+# by traded value and how "normal" the trading activity looks, and nothing else.
+# Useful as a baseline — if a fancier strategy's picks are not also liquid, that is
+# a warning about the strategy, not about the market.
+name: us_liquidity_leaders
+display_name: US Liquidity Leaders
+description: Ranks the US snapshot purely on traded value and normal-looking activity
+version: "1.0"
+category: liquidity
+tags: [liquidity, baseline, us]
+style:
+  risk_profile: balanced
+  holding_period: medium
+  execution_style: liquidity_baseline
+  market_regime: [risk_on, risk_off, range, trend, rotation]
+  capital_profile: very_high_liquidity
+  ui_badge: Liquidity
+
+screening:
+  enabled: true
+  market_scope: [us]
+  hard_filters:
+    exclude_st: false
+    amount_min: 100000000
+    market_cap_min: 5000000000
+    change_pct_min: -10.0
+    change_pct_max: 10.0
+    price_min: 5
+  tech_weight: 0.0
+  factor_weights:
+    liquidity: 0.45
+    activity: 0.25
+    stability: 0.15
+    momentum: 0.10
+    value: 0.05
+  scoring_profile:
+    factor_rank_blend: 1.0
+    momentum_chase_start_pct: 6.0
+    momentum_chase_penalty_slope: 12.0
+    activity_ideal_volume_ratio: 1.4
+    activity_ideal_turnover_rate: 1.2
+    stability_hot_change_pct: 8.0
+  risk_profile:
+    chase_change_pct: 9.0
+    abnormal_volume_ratio: 5.0
+    high_turnover_rate: 8.0
+    low_llm_confidence: 0.50
+  portfolio_profile:
+    mode: hard_cap
+    max_same_bucket: 3
+    concentration_penalty: 2.0
+  ranking_hints: |
+    Prefer:
+    1. Traded value above the rest of the snapshot, not absolute dollar thresholds.
+    2. Activity that looks like normal participation — volume_ratio near 1–1.5.
+    3. This is a baseline; wide sector caps are fine here.
+  max_output: 10
