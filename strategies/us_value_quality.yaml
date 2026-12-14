@@ -1,0 +1,66 @@
+# US value-quality: a market_scope=[us] strategy for the yfinance-backed snapshot.
+#
+# Why the weights look like this:
+# - value carries the most weight here, but PE/PB in snapshot_us.py come from a
+#   best-effort yfinance backfill, so the value factor is scored by cross-sectional
+#   rank rather than by absolute thresholds. No hard pe/pb filter — a hard filter on
+#   a mostly-missing column would silently gut the universe.
+# - stability is second because "cheap" without "not falling apart" is a value trap.
+# - momentum is deliberately near zero: this is the opposite end of the spectrum
+#   from us_momentum_quality, and doubling up would make the two strategies
+#   return the same names.
+name: us_value_quality
+display_name: US Value Quality
+description: Cheap-but-stable US candidates, ranked on cross-sectional PE/PB with a stability guard
+version: "1.0"
+category: value
+tags: [value, quality, defensive, us]
+style:
+  risk_profile: balanced
+  holding_period: medium
+  execution_style: value_quality
+  market_regime: [risk_off, rotation, range]
+  capital_profile: mid_liquidity
+  ui_badge: Value
+
+screening:
+  enabled: true
+  market_scope: [us]
+  hard_filters:
+    exclude_st: false
+    amount_min: 10000000
+    market_cap_min: 1000000000
+    change_pct_min: -8.0
+    change_pct_max: 8.0
+    price_min: 3
+  tech_weight: 0.0
+  factor_weights:
+    value: 0.40
+    stability: 0.22
+    liquidity: 0.18
+    activity: 0.10
+    reversal: 0.05
+    momentum: 0.05
+  scoring_profile:
+    factor_rank_blend: 1.0
+    momentum_chase_start_pct: 5.0
+    momentum_chase_penalty_slope: 14.0
+    activity_ideal_volume_ratio: 1.2
+    activity_ideal_turnover_rate: 1.0
+    stability_hot_change_pct: 7.0
+  risk_profile:
+    chase_change_pct: 8.0
+    abnormal_volume_ratio: 5.0
+    high_turnover_rate: 8.0
+    low_llm_confidence: 0.50
+  portfolio_profile:
+    mode: hard_cap
+    max_same_bucket: 2
+    concentration_penalty: 3.0
+  ranking_hints: |
+    Prefer:
+    1. Low PE/PB relative to the rest of the snapshot, not in absolute terms.
+    2. Stable price action — cheap names that are already collapsing are traps.
+    3. Spread across sectors; value screens collapse into financials and energy
+       if left uncapped.
+  max_output: 10
