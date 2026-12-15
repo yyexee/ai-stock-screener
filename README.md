@@ -4,7 +4,7 @@
   <img src="docs/assets/banner.svg" alt="yyexe — AI stock screener" width="520">
 </a>
 
-<a href="https://yyexe.pages.dev/">⬆️ 点击进入分析测试系统</a>
+<a href="https://yyexe.pages.dev/">⬆️ Open the analysis test system</a>
 
 
 
@@ -22,24 +22,24 @@ server, or an agent skill.
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3b82f6)](https://www.python.org/downloads/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-10b981)](LICENSE)
 
-[**快速开始**](#-30-秒跑通) · [**策略列表**](#-内置策略) · [**输出格式**](#-输出长什么样) · [**Agent 接入**](docs/agent-adapters.md) · [**MCP**](docs/mcp.md)
+[**Quick start**](#-30-second-quick-start) · [**Strategies**](#-built-in-strategies) · [**Output**](#-what-the-output-looks-like) · [**Agent adapters**](docs/agent-adapters.md) · [**MCP**](docs/mcp.md)
 
 </div>
 
 > [!TIP]
-> **只装 4 个依赖。** `pip install ai-stock-screener` 装完就能跑美股筛选，不需要任何数据供应商账号。
-> A 股数据源（akshare / baostock / tushare / efinance）被移到可选组，需要时 `pip install ai-stock-screener[cn]`。
+> **Only 4 dependencies.** `pip install ai-stock-screener` is all it takes to run the US screener — no data vendor account needed.
+> A-share data sources (akshare / baostock / tushare / efinance) are an optional group: `pip install ai-stock-screener[cn]`.
 
 ---
 
-## ⚡ 30 秒跑通
+## ⚡ 30-second quick start
 
 ```bash
 pip install ai-stock-screener
 yyexe screen us_momentum_quality --no-llm --max-output 10
 ```
 
-输出是一段 JSON，直接可以被 agent 或你自己的脚本消费：
+The output is a JSON block an agent or your own script can consume directly:
 
 ```json
 {
@@ -54,46 +54,46 @@ yyexe screen us_momentum_quality --no-llm --max-output 10
 }
 ```
 
-不需要 API key。加 `--no-llm` 就是纯规则打分，确定性、可复现。
+No API key required. With `--no-llm` it is pure rule-based scoring: deterministic and reproducible.
 
-## 🧩 内置策略
+## 🧩 Built-in strategies
 
 ```bash
 yyexe strategies
 ```
 
-每个策略是一个 YAML 文件，`market_scope` 决定它能跑在哪些市场。改策略就是改 YAML，
-不用碰 Python。当前美股可用的策略见 [`strategies/`](strategies/) —— 以 `us_momentum_quality`
-为起点，其余按 `market_scope: [us]` 逐步补齐。
+Each strategy is one YAML file, and `market_scope` decides which markets it can run on. Changing a strategy means editing YAML —
+no Python required. The strategies available for the US market live in [`strategies/`](strategies/) — start from `us_momentum_quality`,
+the rest are being filled in under `market_scope: [us]`.
 
-## 🤖 Agent 接入
+## 🤖 Agent adapters
 
-三套适配层已经就位，装完直接用：
+Three adapters are in place and ready after install:
 
-| Agent | 读哪个文件 | 怎么触发 |
+| Agent | Reads | Trigger |
 |---|---|---|
-| **Claude Code** | `CLAUDE.md` + `.claude/skills/yyexe/SKILL.md` | 说「筛几只美股」 |
-| **Codex** | `AGENTS.md` | 同上 |
-| **Gemini CLI** | `GEMINI.md` | 同上 |
-| 其它 agent | `SKILL.md` | 通用 skill 描述 |
+| **Claude Code** | `CLAUDE.md` + `.claude/skills/yyexe/SKILL.md` | say "screen a few US stocks" |
+| **Codex** | `AGENTS.md` | same |
+| **Gemini CLI** | `GEMINI.md` | same |
+| Other agents | `SKILL.md` | generic skill description |
 
-MCP 模式：
+MCP mode:
 
 ```bash
-yyexe mcp        # STDIO，供任何 MCP 客户端接入
+yyexe mcp        # STDIO, for any MCP client
 ```
 
-## 📐 输出长什么样
+## 📐 What the output looks like
 
-`screen` 固定返回这几个字段：`strategy` / `market` / `snapshot_count` /
-`after_filter_count` / `picks[]`。`picks[]` 里每条含 `rank`、`code`、`name`、
-`final_score`、`price`、`change_pct`、`pe_ratio`、`pb_ratio`、`industry`。
+`screen` always returns these fields: `strategy` / `market` / `snapshot_count` /
+`after_filter_count` / `picks[]`. Each entry in `picks[]` has `rank`, `code`, `name`,
+`final_score`, `price`, `change_pct`, `pe_ratio`, `pb_ratio`, `industry`.
 
-数据源没返回的字段是 `null`，不会被补造。
+Fields the data source does not return are `null` — they are never made up.
 
-## 📄 许可与来源
+## 📄 License and attribution
 
-Apache-2.0。本项目改编自 [AlphaSift](https://github.com/ZhuLinsen/alphasift)，
-修改内容见 [`NOTICE`](NOTICE)。
+Apache-2.0. This project is a derivative of [AlphaSift](https://github.com/ZhuLinsen/alphasift);
+see [`NOTICE`](NOTICE) for the changes.
 
-> 本项目输出的是筛选结果，不构成投资建议。
+> The output is a screening result, not investment advice.
