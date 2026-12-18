@@ -97,3 +97,5 @@ Apache-2.0. This project is a derivative of [AlphaSift](https://github.com/ZhuLi
 see [`NOTICE`](NOTICE) for the changes.
 
 > The output is a screening result, not investment advice.
+
+<!-- Last updated: 2026-12-18 -->
